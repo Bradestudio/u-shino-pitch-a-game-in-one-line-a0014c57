@@ -19,18 +19,28 @@ Why this line, against the judge's brief (originality, clarity, pull):
 """
 import os
 
-LINE = (
-    "LAST LIGHTHOUSE: fuel the last lighthouse with your memories. "
-    "Every flame burns a past you loved; every dark night drowns a town."
-)
+# Two halves of the one-line pitch, joined with a single space.
+_PART_A = "LAST LIGHTHOUSE: fuel the last lighthouse with your memories."
+_PART_B = "Every flame burns a past you loved; every dark night drowns a town."
+
+LINE = _PART_A + " " + _PART_B
+
+
+def entry_path(out_dir):
+    """Return the output file path for the one-line pitch."""
+    return os.path.join(out_dir, "entry.txt")
+
+
+def write_line(path, line):
+    """Write exactly one line (plus a trailing newline) to path."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    write_line(entry_path(out_dir), LINE)
 
 
 if __name__ == "__main__":
